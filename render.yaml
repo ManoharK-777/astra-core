@@ -1,0 +1,38 @@
+# ==================================================
+# 🚀 ASTRA CORE // RENDER BLUEPRINT CONFIGURATION
+# ==================================================
+# This configuration file defines the Render Web Service
+# and environment variable requirements for automated deploys.
+
+services:
+  - type: web
+    name: astra-core
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: NODE_ENV
+        value: production
+
+      # Auto-generate secure, cryptographically strong keys on Render deploy
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SESSION_SECRET
+        generateValue: true
+
+      # Optional Integrations: Prompt during deploy or leave empty to run in Simulated Mode
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false
+      - key: WEATHER_API_KEY
+        sync: false
+      - key: NEWS_API_KEY
+        sync: false

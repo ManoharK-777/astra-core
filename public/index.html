@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASTRA CORE // Quantum AI Operating Dashboard</title>
+  <!-- SEO & Meta Tags -->
+  <meta name="description" content="Astra Core - An ultra-premium futuristic AI Command Center and multi-API intelligence platform.">
+  <meta name="keywords" content="futuristic AI, cyberpunk dashboard, command center, OAuth authentication, glassmorphism UI">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="cyber-theme">
+
+  <!-- Cinematic Interactive Neural Net Background -->
+  <canvas id="particle-canvas"></canvas>
+  <div class="holographic-overlay"></div>
+  <div class="crt-scanline"></div>
+  <div class="ambient-glow"></div>
+
+  <!-- 1. CINEMATIC BOOT PRELOADER SEQUENCE -->
+  <div id="boot-overlay" class="boot-overlay">
+    <div class="boot-card">
+      <div class="boot-glitch-logo" data-text="ASTRA CORE">ASTRA CORE</div>
+      <div class="boot-subtitle">// ENTERPRISE COMMAND INITIATION</div>
+      
+      <div class="boot-terminal">
+        <div class="boot-log-container" id="boot-log">
+          <!-- Live console log items will populate here -->
+        </div>
+      </div>
+      
+      <div class="boot-progress-hud">
+        <div class="boot-progress-bar">
+          <div class="boot-progress-fill" id="boot-progress-fill"></div>
+        </div>
+        <div class="boot-status-text">
+          <span id="boot-load-percent">00</span>% COMPILING SECURE NODES
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. CYBERNETIC BIOMETRIC LOGIN GATEWAY -->
+  <div id="login-screen" class="screen login-screen hidden">
+    <div class="login-wrapper">
+      <div class="glass-card login-card">
+        <div class="panel-border-top"></div>
+        
+        <div class="login-header">
+          <div class="cyber-alert-tag">SECURITY HANDSHAKE PROTOCOL</div>
+          <h1 class="glow-title">ASTRA CORE</h1>
+          <p class="cyber-subtitle">Advanced intelligence powered by connected systems.</p>
+        </div>
+
+        <!-- Biometric Scan Interface -->
+        <div class="login-biometrics" id="biometrics-portal">
+          <div class="scanner-circle">
+            <div class="scanner-beam"></div>
+            <!-- Interactive Bio-Fingerprint SVG -->
+            <svg class="fingerprint-svg" viewBox="0 0 100 100" id="fingerprint-scan">
+              <path d="M50,15 A35,35 0 0,0 20,40 M50,20 A30,30 0 0,1 75,45 M25,48 A25,25 0 0,1 70,35 M30,55 A20,20 0 0,1 65,40 M35,62 A15,15 0 0,1 60,45 M40,68 A10,10 0 0,1 55,50 M45,72 A5,5 0 0,1 50,55" fill="none" stroke="#00D9FF" stroke-width="3" stroke-linecap="round" />
+              <circle cx="50" cy="53" r="3" fill="#00D9FF" />
+              <path d="M35,80 Q50,75 65,80" fill="none" stroke="#00D9FF" stroke-width="2" />
+            </svg>
+          </div>
+          <div class="scanner-status" id="scan-status-text">AWAITING SYSTEM CRYPTO SIGNATURE</div>
+        </div>
+
+        <!-- Credentials Form / Bypass System -->
+        <form class="login-form" id="bypass-form">
+          <div class="form-group">
+            <label for="username-input" class="form-label">COMMANDER PROFILE NODE</label>
+            <div class="input-wrapper">
+              <span class="input-prompt-char">&gt;</span>
+              <input type="text" id="username-input" class="cyber-input" placeholder="ENTER ID (e.g., COMMANDER_CORE)" required autocomplete="off">
+              <div class="input-glow"></div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-glow-neon" id="bypass-submit-btn">
+            <span class="btn-glitch-text" data-text="BYPASS SECURITY LAYER">BYPASS SECURITY LAYER</span>
+          </button>
+        </form>
+
+        <div class="cyber-divider">
+          <span>OAUTH FEDERATED NETWORKS</span>
+        </div>
+
+        <!-- OAuth Social Handshakes -->
+        <div class="oauth-grid">
+          <button type="button" class="btn btn-oauth" id="btn-oauth-google">
+            <svg class="oauth-icon" viewBox="0 0 24 24">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05" />
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335" />
+            </svg>
+            <span>GOOGLE SIGN-IN</span>
+          </button>
+
+          <button type="button" class="btn btn-oauth" id="btn-oauth-github">
+            <svg class="oauth-icon" viewBox="0 0 24 24">
+              <path fill="#F5F9FF" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+            </svg>
+            <span>GITHUB NODE</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. PREMIUM CINEMATIC COMMAND CENTER (DASHBOARD) -->
+  <div id="dashboard-screen" class="screen dashboard-screen hidden">
+    <!-- Top HUD Banner -->
+    <header class="hud-header">
+      <div class="hud-branding">
+        <div class="hud-pulse-ring"></div>
+        <div class="hud-sys-logo">ASTRA CORE</div>
+        <div class="hud-sys-ver">SYS.v1.0.4</div>
+        <div class="hud-status-chip">
+          <div class="status-dot pulsing"></div>
+          <span class="status-tag">MAIN FRAME SECURE</span>
+        </div>
+      </div>
+
+      <div class="hud-metrics">
+        <div class="metric-block">
+          <div class="metric-title">ASTRA CPU CORE LOAD</div>
+          <div class="metric-meter">
+            <div class="meter-bar active-blue" id="cpu-load-bar" style="width: 28%;"></div>
+          </div>
+        </div>
+        <div class="metric-block">
+          <div class="metric-title">FIREWALL CLEARANCE</div>
+          <div class="metric-val text-gold" id="user-node-clearance">L4_CLEARANCE</div>
+        </div>
+        <div class="metric-block">
+          <div class="metric-title">CRYPTO SIGNATURE</div>
+          <div class="metric-val text-blue font-mono" id="token-signature-preview">JWT_NOD.f82k...</div>
+        </div>
+      </div>
+
+      <div class="hud-session">
+        <div class="user-profile-widget" id="user-display-profile">
+          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=40&h=40&q=80" alt="Commander Avatar" class="user-avatar" id="header-avatar">
+          <div class="user-info-text">
+            <div class="user-name" id="header-username">COMMANDER_CORE</div>
+            <div class="user-session-time font-mono" id="session-timer">00:00:00</div>
+          </div>
+        </div>
+        <button class="btn btn-purge" id="btn-purge-data" title="Purge cryptographic session">
+          <span>PURGE DATA</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Grid -->
+    <main class="dashboard-grid">
+
+      <!-- COLUMN 1 -->
+      <div class="grid-column">
+        <!-- WIDGET 1: AI Insight Terminal -->
+        <div class="glass-card widget-card flex-grow" id="widget-insight-terminal">
+          <div class="widget-header">
+            <div class="widget-title">
+              <svg class="widget-icon" viewBox="0 0 24 24" fill="none" stroke="#00D9FF" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+              <span>AI INSIGHT & COMMAND TERMINAL</span>
+            </div>
+            <div class="api-status-tag" id="status-quotes-api">
+              <div class="status-dot"></div>
+              <span>ONLINE</span>
+            </div>
+          </div>
+
+          <div class="widget-body terminal-layout">
+            <!-- Quantum AI Rotating Insights -->
+            <div class="quantum-insight-box">
+              <div class="insight-glow-accent"></div>
+              <div class="insight-header">SYNAPTIC AI FORECAST</div>
+              <div class="insight-body" id="rotating-insight-text">"Data is the quantum electricity powering the neural constellations of modern humanity."</div>
+              <div class="insight-author" id="rotating-insight-author">- Platform Architect</div>
+            </div>
+
+            <!-- Interactive CLI shell -->
+            <div class="terminal-logs-screen" id="terminal-screen-output">
+              <div class="terminal-line text-blue">Welcome to Astra Core Terminal Shell v1.0.0.</div>
+              <div class="terminal-line text-blue">Type <span class="text-gold">/help</span> to view active system queries.</div>
+              <div class="terminal-line text-blue">Establishing link to proxy nodes... Done.</div>
+            </div>
+            
+            <div class="terminal-input-row">
+              <span class="terminal-prompt">SYS_SH@ASTRA_CORE:~$</span>
+              <input type="text" id="terminal-input-command" class="terminal-command-field" placeholder="Enter cyber command..." autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <!-- WIDGET 2: Global Weather Matrix -->
+        <div class="glass-card widget-card" id="widget-weather-matrix">
+          <div class="widget-header">
+            <div class="widget-title">
+              <svg class="widget-icon" viewBox="0 0 24 24" fill="none" stroke="#00D9FF" stroke-width="2">
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                <circle cx="12" cy="12" r="4"/>
+              </svg>
+              <span>GLOBAL WEATHER MATRIX</span>
+            </div>
+            <div class="api-status-tag" id="status-weather-api">
+              <div class="status-dot"></div>
+              <span id="weather-source-text">ONLINE</span>
+            </div>
+          </div>
+
+          <div class="widget-body">
+            <div class="weather-controls">
+              <label for="weather-city-select" class="visual-hidden">Target Coordinates</label>
+              <select id="weather-city-select" class="cyber-select">
+                <option value="London">London // Sector 01</option>
+                <option value="Tokyo">Tokyo // Sector 02</option>
+                <option value="New York">New York // Sector 03</option>
+                <option value="Delhi">Delhi // Sector 04</option>
+                <option value="Sydney">Sydney // Sector 05</option>
+              </select>
+              <button class="btn btn-small" id="btn-sync-weather" title="Synchronise atmospheric data">SYNC</button>
+            </div>
+
+            <!-- Weather Details Grid -->
+            <div class="weather-matrix-display" id="weather-matrix-panel">
+              <!-- Loading Skeleton -->
+              <div class="skeleton-widget">
+                <div class="skeleton-line skeleton-title"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMN 2 -->
+      <div class="grid-column flex-grow">
+        <!-- WIDGET 5: Intelligence Feed (Live News) -->
+        <div class="glass-card widget-card flex-grow" id="widget-intelligence-feed">
+          <div class="widget-header">
+            <div class="widget-title">
+              <svg class="widget-icon" viewBox="0 0 24 24" fill="none" stroke="#00D9FF" stroke-width="2">
+                <path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2z"/>
+                <path d="M12 11H5M12 7H5M12 15H5"/>
+              </svg>
+              <span>LIVE INTELLIGENCE STREAM</span>
+            </div>
+            <div class="api-status-tag" id="status-news-api">
+              <div class="status-dot"></div>
+              <span>ONLINE</span>
+            </div>
+          </div>
+
+          <div class="widget-body stream-layout" id="intelligence-articles-container">
+            <!-- Loading Skeletons -->
+            <div class="skeleton-widget">
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WIDGET 6: Request Analytics HUD -->
+        <div class="glass-card widget-card" id="widget-analytics-hud">
+          <div class="widget-header">
+            <div class="widget-title">
+              <svg class="widget-icon" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="2">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+              <span class="text-gold">SYSTEM PERFORMANCE & RATE ANALYTICS</span>
+            </div>
+            <div class="api-status-tag tag-gold" id="status-analytics-api">
+              <div class="status-dot gold-pulse"></div>
+              <span>MONITORING</span>
+            </div>
+          </div>
+
+          <div class="widget-body analytics-hud-layout">
+            <div class="analytics-metrics-grid">
+              <div class="hud-metric-tile">
+                <div class="tile-val" id="analytics-latency-val">-- ms</div>
+                <div class="tile-label">PROXY RESPONSE TIME</div>
+              </div>
+              <div class="hud-metric-tile">
+                <div class="tile-val" id="analytics-stability-val">--%</div>
+                <div class="tile-label">STABILITY COEFFICIENT</div>
+              </div>
+              <div class="hud-metric-tile">
+                <div class="tile-val" id="analytics-total-val">--</div>
+                <div class="tile-label">TOTAL ENDPOINT CALLS</div>
+              </div>
+              <div class="hud-metric-tile">
+                <div class="tile-val text-red" id="analytics-errors-val">--%</div>
+                <div class="tile-label">CORE REST ERRORS</div>
+              </div>
+            </div>
+
+            <!-- Overheat Meter Progress Grid -->
+            <div class="rate-limit-overheat-hud">
+              <div class="overheat-label-row">
+                <span>GATEWAY SECURITY LIMIT HEAT</span>
+                <span id="rate-heat-percent-val">0%</span>
+              </div>
+              <div class="overheat-bar-track">
+                <div class="overheat-fill-bar" id="overheat-gauge-bar" style="width: 0%;"></div>
+              </div>
+              <div class="overheat-warning-tag hidden" id="overheat-lockdown-warning">
+                ⚠️ FIREWALL WARNING: HOST LIMIT BREACH DETECTED. COOL DOWN REQUIRED.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMN 3 -->
+      <div class="grid-column">
+        <!-- WIDGET 3: GitHub Activity Scanner -->
+        <div class="glass-card widget-card flex-grow" id="widget-github-scanner">
+          <div class="widget-header">
+            <div class="widget-title">
+              <svg class="widget-icon" viewBox="0 0 24 24" fill="none" stroke="#00D9FF" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="8.5" cy="7" r="4"/>
+                <line x1="20" y1="8" x2="20" y2="14"/>
+                <line x1="23" y1="11" x2="17" y2="11"/>
+              </svg>
+              <span>GITHUB INTEL SCANNER</span>
+            </div>
+            <div class="api-status-tag" id="status-github-api">
+              <div class="status-dot"></div>
+              <span>ONLINE</span>
+            </div>
+          </div>
+
+          <div class="widget-body">
+            <div class="scanner-search-row">
+              <input type="text" id="github-user-search-input" class="cyber-input-small" placeholder="Enter user node identifier..." autocomplete="off">
+              <button class="btn btn-primary btn-small" id="btn-scan-github">SCAN</button>
+            </div>
+
+            <div class="scanner-results-container" id="github-scanner-output">
+              <!-- Loading Skeleton -->
+              <div class="skeleton-widget">
+                <div class="skeleton-avatar"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WIDGET 4: Financial Pulse (Currency conversion) -->
+        <div class="glass-card widget-card" id="widget-financial-pulse">
+          <div class="widget-header">
+            <div class="widget-title">
+              <svg class="widget-icon" viewBox="0 0 24 24" fill="none" stroke="#00D9FF" stroke-width="2">
+                <line x1="12" y1="1" x2="12" y2="23"/>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+              <span>FINANCIAL VOLATILITY PULSE</span>
+            </div>
+            <div class="api-status-tag" id="status-currency-api">
+              <div class="status-dot"></div>
+              <span>ONLINE</span>
+            </div>
+          </div>
+
+          <div class="widget-body">
+            <div class="currency-converter-box">
+              <div class="converter-row">
+                <div class="val-input-col">
+                  <span class="currency-label-tag">USD</span>
+                  <input type="number" id="currency-base-input" class="cyber-input-small font-mono" value="1" min="0" step="any">
+                </div>
+                <div class="math-operator-icon">&rarr;</div>
+                <div class="val-input-col">
+                  <span class="currency-label-tag" id="currency-target-tag">INR</span>
+                  <div class="currency-converted-output font-mono" id="currency-converted-val">83.35</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fluctuations Sparks List -->
+            <div class="currency-rates-matrix" id="currency-rates-list">
+              <!-- Loading skeletons -->
+              <div class="skeleton-widget">
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ARTICLE EXPAND DETAIL MODAL OVERLAY -->
+  <div class="modal-overlay hidden" id="article-modal">
+    <div class="glass-card modal-card">
+      <button class="modal-close-btn" id="btn-close-modal">&times;</button>
+      <div class="modal-header-image" id="modal-image"></div>
+      <div class="modal-body-content">
+        <div class="modal-source" id="modal-source">NEWS NODE</div>
+        <h2 class="modal-title font-orbitron" id="modal-title">ARTICLE TITLE</h2>
+        <div class="modal-meta" id="modal-date">PUBLISHED AT 2026</div>
+        <p class="modal-desc" id="modal-description">Deep body text...</p>
+        <div class="modal-footer-action">
+          <a href="#" target="_blank" class="btn btn-primary" id="modal-link-btn">OPEN LIVE DATA SOURCE</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT ENGINE -->
+  <script src="js/canvas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
